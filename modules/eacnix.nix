@@ -81,13 +81,13 @@ let
         # vendors' configs, Intel's in neither.
         "intel_iommu=on"
         "iommu.passthrough=0"
+        # Disable kexec, this must be a boot parameter since
+        # EAC requires it to be disabled from boot.
+        "sysctl.kernel.kexec_load_disabled=1"
       ];
       # BPF LSM loaded and active: NixOS's security.lsm already appends `bpf`
       # and passes the list as `lsm=` (asserted below). Lockdown is an early
       # LSM, so `lsm=` doesn't need to name it.
-
-      # kexec disabled.
-      boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
 
       # libbpf resolves CONFIG_* externs from /boot/config-$(uname -r) or
       # /proc/config.gz. Neither vendor's kernel has IKCONFIG; both keep their
